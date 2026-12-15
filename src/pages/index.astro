@@ -1,15 +1,42 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
+import heroBg from '../assets/hero-bg.jpg';
+import michalisPhoto from '../assets/michalis-sotiriadis.jpg';
+import {
+  DEFAULT_OG_IMAGE_ALT,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+} from '../consts';
 
 // Τραβάμε τα άρθρα, τα ταξινομούμε ανά ημερομηνία και κρατάμε τα 3 πιο πρόσφατα
 const latestPosts = (await getCollection('blog'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 ---
-<Layout>
+<Layout
+  title={SITE_TITLE}
+  description={SITE_DESCRIPTION}
+  imageAlt={DEFAULT_OG_IMAGE_ALT}
+>
 <!-- Hero Section -->
     <section id="hero" class="hero">
+        <Image
+            src={heroBg}
+            alt=""
+            class="hero-bg-img"
+            widths={[480, 864]}
+            sizes="100vw"
+            width={864}
+            height={1152}
+            format="webp"
+            quality={85}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            aria-hidden="true"
+        />
         <div class="hero-content animate-fade-in">
             <h1>Μιχάλης Σωτηριάδης</h1>
             <p class="animate-fade-in">
@@ -118,7 +145,18 @@ const latestPosts = (await getCollection('blog'))
         <h2 class="section-title">Λίγα λόγια για εμένα</h2>
         <div class="about-content">
             <div class="about-image">
-                <img src="/michalis-sotiriadis.jpg" alt="Μιχάλης Σωτηριάδης, Ψυχολόγος στην Άνω Τούμπα" />
+                <Image
+                    src={michalisPhoto}
+                    alt="Μιχάλης Σωτηριάδης, Ψυχολόγος στην Άνω Τούμπα"
+                    widths={[280, 480]}
+                    sizes="(max-width: 768px) 80vw, 280px"
+                    width={280}
+                    height={373}
+                    format="webp"
+                    quality={82}
+                    loading="lazy"
+                    decoding="async"
+                />
             </div>
             <div class="about-text">
                 <p>Είμαι ο <strong>Μιχάλης Σωτηριάδης, Ψυχολόγος</strong>, και βασικός μου στόχος είναι να προσφέρω έναν ασφαλή, εμπιστευτικό και χωρίς κριτική χώρο, όπου κάθε άνθρωπος μπορεί να μιλήσει ελεύθερα για όσα τον δυσκολεύουν.</p>

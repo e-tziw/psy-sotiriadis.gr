@@ -1,8 +1,46 @@
 ---
+import { getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import michalisPhoto from '../assets/michalis-sotiriadis.jpg';
+import { AUTHOR_NAME, SITE_URL } from '../consts';
+
+const ogPortrait = await getImage({
+	src: michalisPhoto,
+	format: 'jpeg',
+	width: 480,
+	height: 640,
+	quality: 82,
+});
+const ogPortraitURL = new URL(ogPortrait.src, SITE_URL).href;
+
+const pageTitle = 'Σχετικά με τον Μιχάλη Σωτηριάδη | Ψυχολόγος Θεσσαλονίκη';
+const pageDescription =
+	'Γνωρίστε τον ψυχολόγο Μιχάλη Σωτηριάδη στην Άνω Τούμπα, Θεσσαλονίκη. Βιογραφικό, φιλοσοφία και προσέγγιση για άγχος και ψυχική ανθεκτικότητα.';
+const aboutSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'AboutPage',
+	name: pageTitle,
+	description: pageDescription,
+	url: `${SITE_URL}/about/`,
+	inLanguage: 'el',
+	mainEntity: {
+		'@type': 'Person',
+		name: AUTHOR_NAME,
+		jobTitle: 'Ψυχολόγος',
+		image: ogPortraitURL,
+		url: `${SITE_URL}/about/`,
+		worksFor: { '@id': `${SITE_URL}/#practice` },
+	},
+};
 ---
 
-<Layout title="Σχετικά με τον Μιχάλη Σωτηριάδη | Ψυχολόγος Άνω Τούμπα">
+<Layout
+	title={pageTitle}
+	description={pageDescription}
+	image={ogPortrait.src}
+	imageAlt="Μιχάλης Σωτηριάδης, Ψυχολόγος στην Άνω Τούμπα, Θεσσαλονίκη"
+	structuredData={aboutSchema}
+>
     <main class="about-page">
         <div class="container">
             <!-- Header Section -->

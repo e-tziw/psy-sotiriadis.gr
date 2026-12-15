@@ -1,5 +1,72 @@
 ---
-// Εδώ μπορούμε μελλοντικά να βάλουμε δυναμικό SEO (τίτλους κ.λπ.)
+import { Image, getImage } from 'astro:assets';
+import heroBg from '../assets/hero-bg.jpg';
+import logoWhite from '../assets/logo-white.png';
+import SeasonalWinterDecor from '../components/SeasonalWinterDecor.astro';
+import {
+	AUTHOR_NAME,
+	DEFAULT_OG_IMAGE_ALT,
+	SITE_DESCRIPTION,
+	SITE_NAME,
+	SITE_TITLE,
+	SITE_URL,
+	buildPracticeSchema,
+} from '../consts';
+
+interface Props {
+	title?: string;
+	description?: string;
+	ogTitle?: string;
+	ogDescription?: string;
+	ogType?: 'website' | 'article';
+	image?: string;
+	imageAlt?: string;
+	canonical?: string;
+	publishedTime?: string;
+	modifiedTime?: string;
+	author?: string;
+	structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const defaultOgImage = await getImage({
+	src: heroBg,
+	format: 'jpeg',
+	width: 864,
+	height: 1152,
+	quality: 82,
+});
+
+const {
+	title = SITE_TITLE,
+	description = SITE_DESCRIPTION,
+	ogTitle = title,
+	ogDescription = description,
+	ogType = 'website',
+	image = defaultOgImage.src,
+	imageAlt = DEFAULT_OG_IMAGE_ALT,
+	canonical,
+	publishedTime,
+	modifiedTime,
+	author = AUTHOR_NAME,
+	structuredData,
+} = Astro.props;
+
+const site = Astro.site ?? new URL(SITE_URL);
+const normalizedPath =
+	Astro.url.pathname === '/'
+		? '/'
+		: Astro.url.pathname.endsWith('/')
+			? Astro.url.pathname
+			: `${Astro.url.pathname}/`;
+const canonicalURL = canonical ? new URL(canonical, site) : new URL(normalizedPath, site);
+const ogImageURL = new URL(image, site);
+const rssURL = new URL('rss.xml', site);
+const practiceSchema = buildPracticeSchema(new URL(defaultOgImage.src, site).href);
+const pageSchemas = structuredData
+	? Array.isArray(structuredData)
+		? [practiceSchema, ...structuredData]
+		: [practiceSchema, structuredData]
+	: [practiceSchema];
 ---
 
 <!DOCTYPE html>
@@ -7,19 +74,44 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Μιχάλης Σωτηριάδης Ψυχολόγος Άνω Τούμπα</title>
-    <meta name="description" content="Εξειδικευμένος ψυχολόγος για την υποστήριξη της ψυχικής σας υγείας" />
-    <meta name="author" content="Μιχάλης Σωτηριάδης" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={author} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalURL.href} />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={rssURL.href} />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <meta property="og:title" content="Μιχάλης Σωτηριάδης - Ψυχολόγος - Άνω Τούμπα" />
-    <meta property="og:description" content="Εξειδικευμένος ψυχολόγος για την υποστήριξη της ψυχικής σας υγείας" />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://psy-sotiriadis.gr/logo-white.png" />
+    <!-- Open Graph -->
+    <meta property="og:locale" content="el_GR" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:image" content={ogImageURL.href} />
+    <meta property="og:image:alt" content={imageAlt} />
+    {ogType === 'article' && publishedTime && (
+        <meta property="article:published_time" content={publishedTime} />
+    )}
+    {ogType === 'article' && modifiedTime && (
+        <meta property="article:modified_time" content={modifiedTime} />
+    )}
+    {ogType === 'article' && author && (
+        <meta property="article:author" content={author} />
+    )}
 
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://psy-sotiriadis.gr/logo-white.png" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={ogImageURL.href} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    {pageSchemas.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
 
     <style is:global>
         * {
@@ -253,14 +345,14 @@
         }
 
 /* Η σταθερή εικόνα (Parallax Effect) που δουλεύει παντού */
-        .hero::before {
-            content: '';
+        .hero-bg-img {
             position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: url('/hero-bg.jpg') center/cover no-repeat; /* Διαβάζει πλέον την τοπική εικόνα */
+            object-fit: cover;
+            object-position: center;
             z-index: -2;
             pointer-events: none;
         }
@@ -517,7 +609,9 @@
         }
 
         .about-image img {
+            display: block;
             width: 280px;
+            height: auto;
             border-radius: 1rem;
             box-shadow: 0 8px 22px rgba(149, 50, 87, 0.25);
             border: 4px solid var(--primary);
@@ -748,7 +842,16 @@
     <header>
         <div class="header-container">
             <div class="logo">
-                <img src="/logo-white.png" alt="Λογότυπο Μιχάλης Σωτηριάδης" />
+                <Image
+                    src={logoWhite}
+                    alt="Λογότυπο Μιχάλης Σωτηριάδης"
+                    height={48}
+                    densities={[1, 2, 3]}
+                    format="webp"
+                    quality={90}
+                    loading="eager"
+                    decoding="async"
+                />
             </div>
 
             <nav class="nav-desktop">
@@ -969,5 +1072,6 @@
         }
     }
     </style>
+    <SeasonalWinterDecor />
 </body>
 </html>

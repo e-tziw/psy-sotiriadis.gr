@@ -1,6 +1,9 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { getImage } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
+import heroBg from '../../assets/hero-bg.jpg';
+import { AUTHOR_NAME, SITE_URL } from '../../consts';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -13,9 +16,52 @@ type Props = CollectionEntry<'blog'>;
 
 const post = Astro.props;
 const { Content } = await render(post);
+
+const defaultOg = await getImage({
+  src: heroBg,
+  format: 'jpeg',
+  width: 864,
+  height: 1152,
+  quality: 82,
+});
+const authorName = post.data.author ?? AUTHOR_NAME;
+const metaTitle = post.data.seoTitle ?? `${post.data.title} | Ψυχολόγος Θεσσαλονίκη`;
+const metaDescription =
+  post.data.seoDescription ??
+  `${post.data.description} Άρθρο του ψυχολόγου Μιχάλη Σωτηριάδη στην Άνω Τούμπα, Θεσσαλονίκη.`;
+const imageSrc = post.data.heroImage?.src ?? defaultOg.src;
+const articleURL = new URL(`/blog/${post.id}/`, SITE_URL).href;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: metaDescription,
+  image: new URL(imageSrc, SITE_URL).href,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+  inLanguage: 'el',
+  mainEntityOfPage: articleURL,
+  author: {
+    '@type': 'Person',
+    name: authorName,
+    url: `${SITE_URL}/about/`,
+  },
+  publisher: { '@id': `${SITE_URL}/#practice` },
+};
 ---
 
-<Layout>
+<Layout
+  title={metaTitle}
+  description={metaDescription}
+  ogType="article"
+  publishedTime={post.data.pubDate.toISOString()}
+  modifiedTime={post.data.updatedDate?.toISOString()}
+  author={authorName}
+  image={imageSrc}
+  imageAlt={post.data.title}
+  structuredData={articleSchema}
+>
   <section style="padding-top: 8rem; padding-bottom: 5rem; background: var(--gray-50); min-height: 100vh;">
     <div class="container" style="max-width: 800px; margin: 0 auto; background: white; padding: 3rem; border-radius: 1rem; box-shadow: 0 10px 25px rgba(0,0,0,0.05);">
       

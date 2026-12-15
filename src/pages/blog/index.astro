@@ -1,13 +1,32 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
+import { SITE_URL } from '../../consts';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
+
+const pageTitle = 'Άρθρα Ψυχολογίας | Μιχάλης Σωτηριάδης – Θεσσαλονίκη';
+const pageDescription =
+  'Άρθρα ψυχολογίας από τον ψυχολόγο Μιχάλη Σωτηριάδη στην Άνω Τούμπα, Θεσσαλονίκη. Πρακτικές συμβουλές για άγχος, στρες, ψυχοθεραπεία και ευεξία.';
+const blogSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: pageTitle,
+  description: pageDescription,
+  url: `${SITE_URL}/blog/`,
+  inLanguage: 'el',
+  publisher: { '@id': `${SITE_URL}/#practice` },
+};
 ---
 
-<Layout>
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  imageAlt="Άρθρα Ψυχολογίας – Γραφείο Ψυχολόγου Μιχάλη Σωτηριάδη στην Άνω Τούμπα, Θεσσαλονίκη"
+  structuredData={blogSchema}
+>
   <!-- Προσθέτουμε padding-top για να μην κρύβεται κάτω από το fixed header -->
   <section style="padding-top: 8rem; min-height: 100vh; background: var(--gray-50);">
     <div class="container">
