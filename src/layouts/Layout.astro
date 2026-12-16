@@ -457,17 +457,301 @@ const pageSchemas = structuredData
             margin-bottom: 4rem;
         }
 
-        /* Session Types */
+        /* Session Types (2026 Editorial Bento Split) */
         .session-types {
-            background: linear-gradient(135deg, rgba(149, 50, 87, 0.1), rgba(222, 195, 208, 0.2));
+            padding: 5.5rem 0;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(149, 50, 87, 0.08), transparent 45%),
+                radial-gradient(circle at 88% 85%, rgba(222, 195, 208, 0.35), transparent 50%),
+                #fbf9fa;
+            border-top: 1px solid rgba(149, 50, 87, 0.08);
+            border-bottom: 1px solid rgba(149, 50, 87, 0.08);
         }
 
-        .session-grid {
+        .session-header {
+            text-align: center;
+            max-width: 40rem;
+            margin: 0 auto 3.25rem;
+        }
+
+        .session-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.38rem 0.95rem;
+            border-radius: 9999px;
+            background: rgba(149, 50, 87, 0.08);
+            border: 1px solid rgba(149, 50, 87, 0.14);
+            color: var(--primary-dark);
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.9rem;
+        }
+
+        .session-header .section-title {
+            margin-bottom: 0.9rem;
+        }
+
+        .session-subtitle {
+            color: var(--gray-600);
+            font-size: 1.05rem;
+            line-height: 1.65;
+        }
+
+        .session-bento {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 1.5rem;
+            align-items: stretch;
         }
 
+        .bento-card {
+            border-radius: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .bento-card--inperson {
+            background: #ffffff;
+            border: 1px solid rgba(149, 50, 87, 0.14);
+            box-shadow: 0 12px 35px rgba(17, 24, 39, 0.04);
+            padding: 1.35rem;
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            gap: 1.5rem;
+            align-items: stretch;
+        }
+
+        .bento-card--inperson:hover {
+            transform: translateY(-3px);
+            border-color: rgba(149, 50, 87, 0.28);
+            box-shadow: 0 20px 45px rgba(149, 50, 87, 0.09);
+        }
+
+        .bento-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0.65rem 0.35rem 0.65rem 0.65rem;
+            gap: 1.5rem;
+        }
+
+        .bento-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            width: fit-content;
+            margin-bottom: 1rem;
+        }
+
+        .bento-pill--rose {
+            background: rgba(149, 50, 87, 0.08);
+            color: var(--primary-dark);
+            border: 1px solid rgba(149, 50, 87, 0.14);
+        }
+
+        .bento-pill--glass {
+            margin-bottom: 0;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(8px);
+        }
+
+        .bento-card h3 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            line-height: 1.25;
+            margin-bottom: 0.75rem;
+        }
+
+        .bento-card--inperson h3 {
+            color: var(--gray-800);
+        }
+
+        .bento-card--inperson p {
+            color: var(--gray-600);
+            font-size: 1rem;
+            line-height: 1.65;
+        }
+
+        .bento-media {
+            border-radius: 1.125rem;
+            overflow: hidden;
+            min-height: 290px;
+            background: var(--gray-100);
+            border: 1px solid rgba(149, 50, 87, 0.1);
+        }
+
+        .bento-photo {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.55s ease;
+        }
+
+        .bento-card--inperson:hover .bento-photo {
+            transform: scale(1.035);
+        }
+
+        .bento-card--online {
+            background:
+                radial-gradient(circle at top right, rgba(222, 195, 208, 0.24), transparent 55%),
+                linear-gradient(155deg, #953257 0%, #6d203d 100%);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 14px 36px rgba(149, 50, 87, 0.18);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .bento-card--online:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 22px 48px rgba(149, 50, 87, 0.26);
+        }
+
+        .bento-online-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .bento-icon-tile {
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+
+        .bento-card--online h3 {
+            color: #ffffff;
+        }
+
+        .bento-card--online p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            line-height: 1.65;
+        }
+
+        .bento-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .bento-tags {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .bento-tags li {
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            background: var(--gray-100);
+            color: var(--gray-700);
+            border: 1px solid var(--gray-200);
+        }
+
+        .bento-tags--dark li {
+            background: rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .bento-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: fit-content;
+            padding: 0.75rem 1.35rem;
+            border-radius: 9999px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .bento-cta svg {
+            transition: transform 0.25s ease;
+        }
+
+        .bento-cta:hover svg {
+            transform: translateX(3px);
+        }
+
+        .bento-cta--primary {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .bento-cta--primary:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 8px 20px rgba(149, 50, 87, 0.25);
+        }
+
+        .bento-cta--light {
+            background: #ffffff;
+            color: var(--primary-dark);
+        }
+
+        .bento-cta--light:hover {
+            background: var(--gray-100);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        @media (max-width: 1024px) {
+            .session-bento {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .bento-card--inperson {
+                grid-template-columns: 1fr;
+                padding: 1.1rem;
+            }
+
+            .bento-body {
+                padding: 0.25rem;
+            }
+
+            .bento-media {
+                order: -1;
+                min-height: 220px;
+                height: 220px;
+            }
+
+            .bento-card--online {
+                padding: 1.5rem;
+            }
+
+            .bento-cta {
+                width: 100%;
+            }
+        }
+
+        /* Shared Blog & Legacy Card Style */
         .session-card {
             background: white;
             border-radius: 1rem;
@@ -479,21 +763,6 @@ const pageSchemas = structuredData
         .session-card:hover {
             transform: translateY(-8px);
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-        }
-
-        .session-icon {
-            height: 8rem;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .session-icon img {
-            max-height: 100%;
-            max-width: 100%;
-            object-fit: contain;
-            border-radius: 0.5rem;
         }
 
         .session-card h3 {
@@ -872,7 +1141,7 @@ const pageSchemas = structuredData
                 </a>
             </nav>
 
-            <a href="/#contact" class="book-btn">Κλείσε Ραντεβού</a>
+            <a href="/#booking" class="book-btn">Κλείσε Ραντεβού</a>
 
             <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -889,7 +1158,7 @@ const pageSchemas = structuredData
             <a href="/#about" onclick="closeMobileMenu()">Σχετικά</a>
             <a href="/blog" onclick="closeMobileMenu()">Άρθρα</a>
             <a href="/#contact" onclick="closeMobileMenu()">Επικοινωνία</a>
-            <a href="/#contact" class="book-btn" onclick="closeMobileMenu()">Κλείσε Ραντεβού</a>
+            <a href="/#booking" class="book-btn" onclick="closeMobileMenu()">Κλείσε Ραντεβού</a>
         </div>
     </header>
 

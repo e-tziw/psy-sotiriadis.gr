@@ -20,6 +20,7 @@
 	.header-container .book-btn::before,
 	.sticky-call-btn::before,
 	.session-card::before,
+	.bento-card::before,
 	.service-card .card-front::before {
 		content: '';
 		position: absolute;
@@ -59,8 +60,9 @@
 		height: 15px;
 	}
 
-	/* Κάρτες ("Τύποι Συνεδριών" & "Άρθρα") */
-	.session-card {
+	/* Κάρτες ("Τύποι Συνεδριών" Bento & "Άρθρα") */
+	.session-card,
+	.bento-card {
 		position: relative;
 	}
 
@@ -68,6 +70,13 @@
 		top: -8px;
 		left: 14px;
 		right: 14px;
+		height: 20px;
+	}
+
+	.bento-card::before {
+		top: -8px;
+		left: 20px;
+		right: 20px;
 		height: 20px;
 	}
 
