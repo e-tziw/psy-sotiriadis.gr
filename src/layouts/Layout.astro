@@ -500,13 +500,20 @@ const pageSchemas = structuredData
 
         .session-bento {
             display: grid;
-            grid-template-columns: 1.35fr 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 1.5rem;
             align-items: stretch;
+            max-width: 62rem;
+            margin: 0 auto;
         }
 
         .bento-card {
             border-radius: 1.5rem;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.5rem;
             transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
         }
 
@@ -514,25 +521,12 @@ const pageSchemas = structuredData
             background: #ffffff;
             border: 1px solid rgba(149, 50, 87, 0.14);
             box-shadow: 0 12px 35px rgba(17, 24, 39, 0.04);
-            padding: 1.35rem;
-            display: grid;
-            grid-template-columns: 1.08fr 0.92fr;
-            gap: 1.5rem;
-            align-items: stretch;
         }
 
         .bento-card--inperson:hover {
             transform: translateY(-3px);
             border-color: rgba(149, 50, 87, 0.28);
             box-shadow: 0 20px 45px rgba(149, 50, 87, 0.09);
-        }
-
-        .bento-body {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 0.65rem 0.35rem 0.65rem 0.65rem;
-            gap: 1.5rem;
         }
 
         .bento-pill {
@@ -544,7 +538,6 @@ const pageSchemas = structuredData
             font-size: 0.8rem;
             font-weight: 600;
             width: fit-content;
-            margin-bottom: 1rem;
         }
 
         .bento-pill--rose {
@@ -554,7 +547,6 @@ const pageSchemas = structuredData
         }
 
         .bento-pill--glass {
-            margin-bottom: 0;
             background: rgba(255, 255, 255, 0.14);
             color: #ffffff;
             border: 1px solid rgba(255, 255, 255, 0.22);
@@ -579,27 +571,6 @@ const pageSchemas = structuredData
             line-height: 1.65;
         }
 
-        .bento-media {
-            border-radius: 1.125rem;
-            overflow: hidden;
-            min-height: 290px;
-            background: var(--gray-100);
-            border: 1px solid rgba(149, 50, 87, 0.1);
-        }
-
-        .bento-photo {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            transition: transform 0.55s ease;
-        }
-
-        .bento-card--inperson:hover .bento-photo {
-            transform: scale(1.035);
-        }
-
         .bento-card--online {
             background:
                 radial-gradient(circle at top right, rgba(222, 195, 208, 0.24), transparent 55%),
@@ -607,11 +578,6 @@ const pageSchemas = structuredData
             color: #ffffff;
             border: 1px solid rgba(255, 255, 255, 0.16);
             box-shadow: 0 14px 36px rgba(149, 50, 87, 0.18);
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 1.5rem;
         }
 
         .bento-card--online:hover {
@@ -619,7 +585,7 @@ const pageSchemas = structuredData
             box-shadow: 0 22px 48px rgba(149, 50, 87, 0.26);
         }
 
-        .bento-online-top {
+        .bento-card-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -637,6 +603,12 @@ const pageSchemas = structuredData
             background: rgba(255, 255, 255, 0.14);
             border: 1px solid rgba(255, 255, 255, 0.22);
             color: #ffffff;
+        }
+
+        .bento-icon-tile--rose {
+            background: rgba(149, 50, 87, 0.08);
+            border: 1px solid rgba(149, 50, 87, 0.16);
+            color: var(--primary);
         }
 
         .bento-card--online h3 {
@@ -720,29 +692,14 @@ const pageSchemas = structuredData
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
         }
 
-        @media (max-width: 1024px) {
+        @media (max-width: 900px) {
             .session-bento {
                 grid-template-columns: 1fr;
             }
         }
 
         @media (max-width: 700px) {
-            .bento-card--inperson {
-                grid-template-columns: 1fr;
-                padding: 1.1rem;
-            }
-
-            .bento-body {
-                padding: 0.25rem;
-            }
-
-            .bento-media {
-                order: -1;
-                min-height: 220px;
-                height: 220px;
-            }
-
-            .bento-card--online {
+            .bento-card {
                 padding: 1.5rem;
             }
 
