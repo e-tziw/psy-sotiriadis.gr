@@ -12,6 +12,7 @@ const blog = defineCollection({
 			description: z.string(),
 			seoTitle: z.string().optional(),
 			seoDescription: z.string().optional(),
+			category: z.string().optional(),
 			author: z.string().optional(),
 			// Transform string to Date object
 			pubDate: z.coerce.date(),

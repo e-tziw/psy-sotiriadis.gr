@@ -21,6 +21,7 @@
 	.sticky-call-btn::before,
 	.session-card::before,
 	.bento-card::before,
+	.article-card::before,
 	.service-card .card-front::before {
 		content: '';
 		position: absolute;
@@ -62,11 +63,13 @@
 
 	/* Κάρτες ("Τύποι Συνεδριών" Bento & "Άρθρα") */
 	.session-card,
-	.bento-card {
+	.bento-card,
+	.article-card {
 		position: relative;
 	}
 
-	.session-card::before {
+	.session-card::before,
+	.article-card::before {
 		top: -8px;
 		left: 14px;
 		right: 14px;
